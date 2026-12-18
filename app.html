@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wasatch Powder Run | Ski Arcade</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+      background: linear-gradient(160deg, #162a21 0%, #1f3a2e 55%, #2b4c3d 100%);
+      color: #faf7f2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 32px;
+    }
+    .topbar {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .brand {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #faf7f2;
+    }
+    .brand span {
+      color: #f4b942;
+    }
+    .nav-btns {
+      display: flex;
+      gap: 10px;
+    }
+    .nav-btns a {
+      text-decoration: none;
+      color: #faf7f2;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(250, 247, 242, 0.25);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .nav-btns a:hover {
+      background-color: #e06d3b;
+      border-color: #e06d3b;
+    }
+
+    .hud {
+      width: 100%;
+      max-width: 820px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .hud-card {
+      background: rgba(15, 29, 22, 0.72);
+      border: 1px solid rgba(250, 247, 242, 0.2);
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+    .hud-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b7c9bf;
+      margin-bottom: 2px;
+    }
+    .hud-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .hud-value.accent {
+      color: #f4b942;
+    }
+    .hud-value.warm {
+      color: #f28b5c;
+    }
+
+    .game-shell {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid #f4b942;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      background-color: #eef6fc;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: pointer;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 38, 30, 0.88);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 28px;
+    }
+    .overlay.hidden {
+      display: none;
+    }
+    .overlay h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+    .overlay p {
+      max-width: 490px;
+      color: #dce6e0;
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .difficulty-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .diff-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #faf7f2;
+      border: 2px solid rgba(250, 247, 242, 0.3);
+      border-radius: 9px;
+      padding: 9px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .diff-btn:hover {
+      border-color: #f4b942;
+    }
+    .diff-btn.active {
+      background: #e06d3b;
+      border-color: #f4b942;
+      color: #ffffff;
+    }
+
+    .start-btn {
+      background: linear-gradient(135deg, #f4b942 0%, #e06d3b 100%);
+      color: #162a21;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 32px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .start-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .stats-summary {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 12px 22px;
+      border-radius: 10px;
+    }
+    .stats-summary div {
+      font-size: 0.92rem;
+      color: #dce6e0;
+    }
+    .stats-summary strong {
+      display: block;
+      font-size: 1.25rem;
+      color: #f4b942;
+    }
+
+    .controls-bar {
+      width: 100%;
+      max-width: 820px;
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #dce6e0;
+    }
+    .touch-controls {
+      display: none;
+      gap: 12px;
+      width: 100%;
+      max-width: 820px;
+      margin-top: 12px;
+    }
+    .touch-btn {
+      flex: 1;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      background: rgba(224, 109, 59, 0.3);
+      color: #ffffff;
+      border: 1px solid #f4b942;
+      border-radius: 10px;
+      user-select: none;
+    }
+    @media (max-width: 680px) {
+      .hud {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .touch-controls {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">Wasatch <span>Powder Run</span></div>
+    <div class="nav-btns">
+      <a href="scratch.html">&larr; Back to Ski Guide</a>
+      <a href="index.html">Main Site</a>
+    </div>
+  </div>
+
+  <div class="hud">
+    <div class="hud-card">
+      <div class="hud-label">Score</div>
+      <div class="hud-value accent" id="scoreVal">0</div>
+    </div>
+    <div class="hud-card">
+      <div class="hud-label">Vertical Ft</div>
+      <div class="hud-value" id="vertVal">0 ft</div>
+    </div>
+    <div class="hud-card">
+      <div class="hud-label">Gate Combo</div>
+      <div class="hud-value warm" id="comboVal">1&times;</div>
+    </div>
+    <div class="hud-card">
+      <div class="hud-label">High Score</div>
+      <div class="hud-value" id="bestVal">0</div>
+    </div>
+  </div>
+
+  <div class="game-shell">
+    <canvas id="skiCanvas" width="820" height="520"></canvas>
+
+    <!-- Start / Game Over Overlay -->
+    <div class="overlay" id="overlay">
+      <h1 id="overlayTitle">Wasatch Powder Run</h1>
+      <p id="overlayDesc">
+        Drop into the bowl, hit the <strong>Red &amp; Blue Slalom Gates</strong> to rack up combos, grab <strong>Golden Stars</strong> for a 5-second shield, and try not to yard-sale into a pine tree.
+      </p>
+
+      <div class="stats-summary" id="gameOverStats" style="display: none;">
+        <div>Final Score <strong id="finalScore">0</strong></div>
+        <div>Vertical Skied <strong id="finalVert">0 ft</strong></div>
+        <div>Gates Cleared <strong id="finalGates">0</strong></div>
+      </div>
+
+      <div class="difficulty-group" id="diffGroup">
+        <button class="diff-btn" data-diff="green">&#9679; Green Groomer (1&times;)</button>
+        <button class="diff-btn active" data-diff="blue">&#9632; Blue Bowl (1.5&times;)</button>
+        <button class="diff-btn" data-diff="black">&#9670; Black Diamond (2.2&times;)</button>
+      </div>
+
+      <button class="start-btn" id="startBtn">Drop In &rarr;</button>
+    </div>
+  </div>
+
+  <div class="touch-controls">
+    <button class="touch-btn" id="leftTouch">&larr; Carve Left</button>
+    <button class="touch-btn" id="rightTouch">Carve Right &rarr;</button>
+  </div>
+
+  <div class="controls-bar">
+    <div><strong>Controls:</strong> &larr; / &rarr; or A / D to carve &middot; Space to pause</div>
+    <div id="shieldStatus" style="color: #f4b942; font-weight: 700;"></div>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('skiCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const overlay = document.getElementById('overlay');
+      const overlayTitle = document.getElementById('overlayTitle');
+      const overlayDesc = document.getElementById('overlayDesc');
+      const gameOverStats = document.getElementById('gameOverStats');
+      const startBtn = document.getElementById('startBtn');
+      const diffBtns = document.querySelectorAll('.diff-btn');
+
+      const scoreEl = document.getElementById('scoreVal');
+      const vertEl = document.getElementById('vertVal');
+      const comboEl = document.getElementById('comboVal');
+      const bestEl = document.getElementById('bestVal');
+      const shieldEl = document.getElementById('shieldStatus');
+
+      const finalScoreEl = document.getElementById('finalScore');
+      const finalVertEl = document.getElementById('finalVert');
+      const finalGatesEl = document.getElementById('finalGates');
+
+      const DIFFICULTIES = {
+        green: { baseSpeed: 3.6, maxSpeed: 6.4, spawnRate: 46, mult: 1.0, label: 'Green Groomer' },
+        blue:  { baseSpeed: 4.8, maxSpeed: 8.4, spawnRate: 34, mult: 1.5, label: 'Blue Bowl' },
+        black: { baseSpeed: 6.0, maxSpeed: 10.6, spawnRate: 24, mult: 2.2, label: 'Black Diamond' }
+      };
+
+      const WIPEOUT_TITLES = [
+        'Total Yard Sale!',
+        'Ate Snow!',
+        'Tree: 1, You: 0',
+        'Classic Jerry Move!'
+      ];
+
+      let selectedDiff = 'blue';
+      let bestScore = parseInt(localStorage.getItem('wasatchBestScore') || '0', 10);
+      bestEl.textContent = bestScore.toLocaleString();
+
+      let running = false;
+      let paused = false;
+      let animId = null;
+
+      const keys = { left: false, right: false };
+
+      let player, obstacles, gates, stars, particles, tracks, popups;
+      let score, verticalFt, combo, gatesCleared, frameCount, speed, shieldTimer;
+
+      diffBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          diffBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedDiff = btn.dataset.diff;
+        });
+      });
+
+      function resetGame() {
+        const cfg = DIFFICULTIES[selectedDiff];
+        player = { x: canvas.width / 2, y: 145, vx: 0, angle: 0, radius: 13 };
+        obstacles = [];
+        gates = [];
+        stars = [];
+        particles = [];
+        tracks = [];
+        popups = [];
+        score = 0;
+        verticalFt = 0;
+        combo = 1;
+        gatesCleared = 0;
+        frameCount = 0;
+        speed = cfg.baseSpeed;
+        shieldTimer = 0;
+        paused = false;
+        running = true;
+        updateHUD();
+      }
+
+      function updateHUD() {
+        scoreEl.textContent = Math.floor(score).toLocaleString();
+        vertEl.textContent = Math.floor(verticalFt).toLocaleString() + ' ft';
+        comboEl.textContent = combo + 'x';
+        bestEl.textContent = bestScore.toLocaleString();
+        shieldEl.textContent = shieldTimer > 0
+          ? 'POWDER SHIELD (' + (shieldTimer / 60).toFixed(1) + 's)'
+          : '';
+      }
+
+      function addPopup(x, y, text, color) {
+        popups.push({ x, y, text, color, life: 48 });
+      }
+
+      function spawnSnowSpray(x, y, dir) {
+        for (let i = 0; i < 3; i++) {
+          particles.push({
+            x: x + (Math.random() * 8 - 4),
+            y: y + 8,
+            vx: -dir * (1.2 + Math.random() * 1.8) + (Math.random() - 0.5),
+            vy: -1.5 - Math.random() * 1.5,
+            r: 2 + Math.random() * 2.5,
+            life: 22
+          });
+        }
+      }
+
+      function spawnEntities() {
+        const cfg = DIFFICULTIES[selectedDiff];
+
+        if (frameCount % cfg.spawnRate === 0) {
+          const isRock = Math.random() < 0.26;
+          obstacles.push({
+            x: 34 + Math.random() * (canvas.width - 68),
+            y: canvas.height + 40,
+            type: isRock ? 'rock' : 'tree',
+            radius: isRock ? 16 : 18
+          });
+        }
+
+        if (frameCount % 125 === 40) {
+          const gateWidth = selectedDiff === 'black' ? 112 : 132;
+          const centerX = 95 + Math.random() * (canvas.width - 190);
+          gates.push({
+            x: centerX,
+            y: canvas.height + 30,
+            width: gateWidth,
+            passed: false,
+            missed: false
+          });
+        }
+
+        if (frameCount % 320 === 180) {
+          stars.push({
+            x: 60 + Math.random() * (canvas.width - 120),
+            y: canvas.height + 30,
+            radius: 13
+          });
+        }
+      }
+
+      function endGame() {
+        running = false;
+        const finalPts = Math.floor(score);
+        if (finalPts > bestScore) {
+          bestScore = finalPts;
+          localStorage.setItem('wasatchBestScore', String(bestScore));
+        }
+        updateHUD();
+        overlayTitle.textContent = WIPEOUT_TITLES[Math.floor(Math.random() * WIPEOUT_TITLES.length)];
+        overlayDesc.textContent = 'You made it ' + Math.floor(verticalFt).toLocaleString() + ' vertical feet on ' + DIFFICULTIES[selectedDiff].label + ' before eating it. Brush the snow off and run it back!';
+        finalScoreEl.textContent = finalPts.toLocaleString();
+        finalVertEl.textContent = Math.floor(verticalFt).toLocaleString() + ' ft';
+        finalGatesEl.textContent = gatesCleared;
+        gameOverStats.style.display = 'flex';
+        startBtn.textContent = 'Run It Back →';
+        overlay.classList.remove('hidden');
+      }
+
+      function update() {
+        if (!running || paused) return;
+
+        const cfg = DIFFICULTIES[selectedDiff];
+        frameCount++;
+        speed = Math.min(cfg.maxSpeed, cfg.baseSpeed + frameCount * 0.0018);
+
+        const accel = 0.65;
+        if (keys.left) {
+          player.vx -= accel;
+          spawnSnowSpray(player.x, player.y, -1);
+        }
+        if (keys.right) {
+          player.vx += accel;
+          spawnSnowSpray(player.x, player.y, 1);
+        }
+        player.vx *= 0.87;
+        player.x += player.vx;
+
+        if (player.x < 24) { player.x = 24; player.vx = 0; }
+        if (player.x > canvas.width - 24) { player.x = canvas.width - 24; player.vx = 0; }
+        player.angle = Math.max(-0.55, Math.min(0.55, player.vx * 0.09));
+
+        tracks.push({ x: player.x, y: player.y + 6, angle: player.angle });
+        for (let i = tracks.length - 1; i >= 0; i--) {
+          tracks[i].y -= speed;
+          if (tracks[i].y < -20) tracks.splice(i, 1);
+        }
+
+        verticalFt += speed * 0.45;
+        score += speed * 0.18 * cfg.mult;
+
+        if (shieldTimer > 0) shieldTimer--;
+
+        spawnEntities();
+
+        for (let i = gates.length - 1; i >= 0; i--) {
+          const g = gates[i];
+          g.y -= speed;
+          if (!g.passed && !g.missed && g.y <= player.y) {
+            if (Math.abs(player.x - g.x) <= g.width / 2) {
+              g.passed = true;
+              gatesCleared++;
+              const bonus = Math.round(120 * combo * cfg.mult);
+              score += bonus;
+              combo = Math.min(8, combo + 1);
+              addPopup(player.x, player.y - 24, '+' + bonus + ' CLEAN!', '#1f3a2e');
+            } else {
+              g.missed = true;
+              if (combo > 1) {
+                combo = 1;
+                addPopup(g.x, player.y - 20, 'COMBO LOST', '#c85a32');
+              }
+            }
+          }
+          if (g.y < -40) gates.splice(i, 1);
+        }
+
+        for (let i = stars.length - 1; i >= 0; i--) {
+          const s = stars[i];
+          s.y -= speed;
+          if (Math.hypot(player.x - s.x, player.y - s.y) < player.radius + s.radius + 4) {
+            shieldTimer = 300;
+            score += Math.round(150 * cfg.mult);
+            addPopup(s.x, s.y - 16, 'SHIELD ON!', '#d97706');
+            stars.splice(i, 1);
+            continue;
+          }
+          if (s.y < -30) stars.splice(i, 1);
+        }
+
+        for (let i = obstacles.length - 1; i >= 0; i--) {
+          const o = obstacles[i];
+          o.y -= speed;
+          if (Math.hypot(player.x - o.x, player.y - o.y) < player.radius + o.radius - 4) {
+            if (shieldTimer > 0) {
+              obstacles.splice(i, 1);
+              addPopup(o.x, o.y, 'SAVED!', '#e06d3b');
+              continue;
+            } else {
+              endGame();
+              return;
+            }
+          }
+          if (o.y < -50) obstacles.splice(i, 1);
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy - speed * 0.4;
+          p.life--;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+
+        for (let i = popups.length - 1; i >= 0; i--) {
+          popups[i].y -= 1.2;
+          popups[i].life--;
+          if (popups[i].life <= 0) popups.splice(i, 1);
+        }
+
+        updateHUD();
+      }
+
+      function drawTree(x, y) {
+        ctx.fillStyle = 'rgba(22, 42, 33, 0.14)';
+        ctx.beginPath();
+        ctx.ellipse(x + 6, y + 16, 18, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(x - 4, y + 6, 8, 12);
+
+        ctx.fillStyle = '#14452f';
+        ctx.beginPath();
+        ctx.moveTo(x, y - 26);
+        ctx.lineTo(x - 19, y + 8);
+        ctx.lineTo(x + 19, y + 8);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#246b4b';
+        ctx.beginPath();
+        ctx.moveTo(x, y - 32);
+        ctx.lineTo(x - 14, y - 4);
+        ctx.lineTo(x + 14, y - 4);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(x, y - 32);
+        ctx.lineTo(x - 6, y - 20);
+        ctx.lineTo(x + 6, y - 20);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawRock(x, y) {
+        ctx.fillStyle = 'rgba(22, 42, 33, 0.15)';
+        ctx.beginPath();
+        ctx.ellipse(x + 4, y + 10, 18, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#525b56';
+        ctx.beginPath();
+        ctx.moveTo(x - 17, y + 8);
+        ctx.lineTo(x - 11, y - 10);
+        ctx.lineTo(x + 5, y - 13);
+        ctx.lineTo(x + 17, y + 5);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#d6dcd8';
+        ctx.beginPath();
+        ctx.moveTo(x - 10, y - 9);
+        ctx.lineTo(x + 5, y - 13);
+        ctx.lineTo(x + 10, y - 3);
+        ctx.lineTo(x - 3, y - 2);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawGate(g) {
+        const leftX = g.x - g.width / 2;
+        const rightX = g.x + g.width / 2;
+
+        ctx.fillStyle = g.passed ? 'rgba(34, 197, 94, 0.16)' : 'rgba(224, 109, 59, 0.12)';
+        ctx.fillRect(leftX, g.y - 6, g.width, 12);
+
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(leftX - 2, g.y - 26, 4, 30);
+        ctx.beginPath();
+        ctx.moveTo(leftX + 2, g.y - 26);
+        ctx.lineTo(leftX + 18, g.y - 20);
+        ctx.lineTo(leftX + 2, g.y - 14);
+        ctx.fill();
+
+        ctx.fillStyle = '#2563eb';
+        ctx.fillRect(rightX - 2, g.y - 26, 4, 30);
+        ctx.beginPath();
+        ctx.moveTo(rightX - 2, g.y - 26);
+        ctx.lineTo(rightX - 18, g.y - 20);
+        ctx.lineTo(rightX - 2, g.y - 14);
+        ctx.fill();
+      }
+
+      function drawStar(s) {
+        ctx.save();
+        ctx.translate(s.x, s.y);
+        ctx.rotate(frameCount * 0.05);
+        ctx.fillStyle = '#f4b942';
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const angle = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+          const r = 13;
+          ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawSkier() {
+        ctx.save();
+        ctx.translate(player.x, player.y);
+        ctx.rotate(-player.angle);
+
+        if (shieldTimer > 0) {
+          ctx.strokeStyle = 'rgba(244, 185, 66, 0.9)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(0, 0, 24, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Skis
+        ctx.fillStyle = '#1f2421';
+        ctx.fillRect(-9, -12, 4, 28);
+        ctx.fillRect(5, -12, 4, 28);
+
+        // Retro orange ski jacket
+        ctx.fillStyle = '#e06d3b';
+        ctx.beginPath();
+        ctx.roundRect(-9, -6, 18, 16, 5);
+        ctx.fill();
+
+        // Helmet
+        ctx.fillStyle = '#1f3a2e';
+        ctx.beginPath();
+        ctx.arc(0, -10, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Goggles
+        ctx.fillStyle = '#f4b942';
+        ctx.fillRect(-5, -12, 10, 4);
+
+        ctx.restore();
+      }
+
+      function draw() {
+        ctx.fillStyle = '#f2f7fa';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+        ctx.lineWidth = 1;
+        const offset = (frameCount * speed) % 60;
+        for (let y = -offset; y < canvas.height; y += 60) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(canvas.width, y);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+        ctx.lineWidth = 2;
+        if (tracks.length > 1) {
+          ctx.beginPath();
+          for (let i = 0; i < tracks.length; i++) {
+            const t = tracks[i];
+            if (i === 0) ctx.moveTo(t.x - 6, t.y);
+            else ctx.lineTo(t.x - 6, t.y);
+          }
+          ctx.stroke();
+
+          ctx.beginPath();
+          for (let i = 0; i < tracks.length; i++) {
+            const t = tracks[i];
+            if (i === 0) ctx.moveTo(t.x + 6, t.y);
+            else ctx.lineTo(t.x + 6, t.y);
+          }
+          ctx.stroke();
+        }
+
+        gates.forEach(drawGate);
+        stars.forEach(drawStar);
+        obstacles.forEach(o => o.type === 'rock' ? drawRock(o.x, o.y) : drawTree(o.x, o.y));
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        particles.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        drawSkier();
+
+        ctx.font = 'bold 14px Trebuchet MS, sans-serif';
+        ctx.textAlign = 'center';
+        popups.forEach(p => {
+          ctx.globalAlpha = Math.min(1, p.life / 20);
+          ctx.fillStyle = p.color;
+          ctx.fillText(p.text, p.x, p.y);
+        });
+        ctx.globalAlpha = 1;
+
+        if (paused) {
+          ctx.fillStyle = 'rgba(22, 42, 33, 0.6)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = '#faf7f2';
+          ctx.font = 'bold 30px Georgia, serif';
+          ctx.fillText('PAUSED', canvas.width / 2, canvas.height / 2);
+        }
+      }
+
+      function loop() {
+        update();
+        draw();
+        if (running) {
+          animId = requestAnimationFrame(loop);
+        }
+      }
+
+      startBtn.addEventListener('click', () => {
+        overlay.classList.add('hidden');
+        gameOverStats.style.display = 'none';
+        if (animId) cancelAnimationFrame(animId);
+        resetGame();
+        loop();
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+          keys.left = true;
+          e.preventDefault();
+        }
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+          keys.right = true;
+          e.preventDefault();
+        }
+        if (e.key === ' ' && running) {
+          paused = !paused;
+          e.preventDefault();
+        }
+      });
+
+      window.addEventListener('keyup', e => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+      });
+
+      const leftTouch = document.getElementById('leftTouch');
+      const rightTouch = document.getElementById('rightTouch');
+      leftTouch.addEventListener('pointerdown', () => keys.left = true);
+      leftTouch.addEventListener('pointerup', () => keys.left = false);
+      leftTouch.addEventListener('pointerleave', () => keys.left = false);
+      rightTouch.addEventListener('pointerdown', () => keys.right = true);
+      rightTouch.addEventListener('pointerup', () => keys.right = false);
+      rightTouch.addEventListener('pointerleave', () => keys.right = false);
+
+      resetGame();
+      running = false;
+      draw();
+    })();
+  </script>
+</body>
+</html>

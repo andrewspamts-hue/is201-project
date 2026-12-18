@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Unofficial Wasatch Ski Guide</title>
+  <link rel="stylesheet" href="css/scratch.css">
+</head>
+<body id="top">
+
+  <!-- Sticky Nav Div -->
+  <div class="top-nav">
+    <div class="nav-brand">Wasatch Ski Guide</div>
+    <div class="nav-links">
+      <a href="#resorts">Best Mountains</a>
+      <a href="#photos">Photos</a>
+      <a href="#video">Powder Clip</a>
+      <a href="#tableau">Snow Data</a>
+      <a href="app.html" class="game-btn">Play Ski Game</a>
+      <a href="index.html">My Main Site</a>
+    </div>
+  </div>
+
+  <!-- Main Wrapper Div -->
+  <div class="page-wrapper">
+
+    <!-- Hero Div -->
+    <div class="hero-box">
+      <span class="pass-sticker">POWDER DAY APPROVED</span>
+      <h1>The Unofficial Wasatch Ski Guide</h1>
+      <p>
+        If you live in Utah and don't take advantage of the snow 45 minutes up the canyon, what are you even doing? Here's my quick, totally-from-scratch rundown of the best local mountains, a solid powder edit, some actual resort data, and a ski game I built.
+      </p>
+      <div class="hero-actions">
+        <a href="app.html" class="btn-warm">Play Wasatch Powder Run &rarr;</a>
+        <a href="#tableau" class="btn-outline-cream">Jump to Snowfall Stats &darr;</a>
+      </div>
+    </div>
+
+    <!-- Section 1: Nested List (UL inside OL) -->
+    <div id="resorts" class="section-card">
+      <h2>My Top 3 Wasatch Mountains</h2>
+      <p class="section-intro">
+        Assuming you beat the canyon traffic before 7:30 AM, these three spots are hard to top:
+      </p>
+      <ol class="resort-list">
+        <li>
+          Snowbird (Little Cottonwood Canyon)
+          <ul class="resort-details">
+            <li><strong>The Snow:</strong> Averages around 500 inches a year of super dry Utah powder.</li>
+            <li><strong>Best Runs:</strong> Riding the Tram to Hidden Peak, dropping into Mineral Basin, and hitting the Cirque.</li>
+            <li><strong>The Vibe:</strong> Steep, fast, and your legs will definitely feel it by 2 PM.</li>
+          </ul>
+        </li>
+        <li>
+          Alta (Little Cottonwood Canyon)
+          <ul class="resort-details">
+            <li><strong>The Snow:</strong> 540+ inches a year&mdash;basically a snow magnet.</li>
+            <li><strong>Best Runs:</strong> High Rustler, Catherine's Area, and Supreme Bowl.</li>
+            <li><strong>The Vibe:</strong> Old-school ski-only mountain where you can still find untouched powder stashes late in the afternoon.</li>
+          </ul>
+        </li>
+        <li>
+          Park City Mountain (Wasatch Back)
+          <ul class="resort-details">
+            <li><strong>The Size:</strong> Over 7,300 skiable acres, so you'll never run out of trails.</li>
+            <li><strong>Best Runs:</strong> Jupiter Bowl, Ninety-Nine 90, and cruising all the way down to Main Street.</li>
+            <li><strong>The Vibe:</strong> Great for big group days when everyone wants to ski different terrain.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Section 2: Non-Bootstrap Photos -->
+    <div id="photos" class="section-card">
+      <h2>Reasons to Skip Class on a Powder Day</h2>
+      <p class="section-intro">
+        Hard to beat bluebird skies right after a storm clears out.
+      </p>
+      <div class="photo-grid">
+        <div class="photo-card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Skiing_at_Snowbird_Utah_photo_Ramey_Logan.jpg?width=1000" alt="Skiers riding down a snowy bowl at Snowbird in Utah">
+          <div class="photo-caption">
+            <strong>Snowbird:</strong> Wide open alpine terrain in Little Cottonwood Canyon. (Photo: Don Ramey Logan, CC BY-SA 4.0)
+          </div>
+        </div>
+        <div class="photo-card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Park_City_Ski_Resort_(6856251934).jpg?width=1000" alt="Snowy tree-lined ski runs at Park City Mountain in Utah">
+          <div class="photo-caption">
+            <strong>Park City:</strong> Groomers and trees stretching across the Wasatch Back. (Photo: Wikimedia Commons, CC BY-SA 2.0)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: YouTube Embed -->
+    <div id="video" class="section-card">
+      <h2>Little Cottonwood Powder Edit</h2>
+      <p class="section-intro">
+        This is pretty much why everyone sets a 6 AM alarm when the forecast hits 12+ inches.
+      </p>
+      <div class="video-container">
+        <iframe
+          src="https://www.youtube.com/embed/52hJsDMDwgo"
+          title="Snowbird and Alta Utah Powder Skiing"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <!-- Section 4: Live Interactive Tableau Embed -->
+    <div id="tableau" class="section-card">
+      <h2>Interactive Ski Resort Snowfall &amp; Ticket Data</h2>
+      <p class="section-intro">
+        If you want to compare snowfall, lift counts, and ticket prices across resorts, click around on this live Tableau dashboard:
+      </p>
+      <div class="tableau-wrapper">
+        <div class="tableauPlaceholder" id="vizSkiResort" style="position: relative; width: 100%;">
+          <noscript>
+            <a href="https://public.tableau.com/views/SkiResortDashboard_16301888847180/SkiResortDashboard">
+              <img alt="Ski Resort Dashboard" src="https://public.tableau.com/static/images/Sk/SkiResortDashboard_16301888847180/SkiResortDashboard/1_rss.png" style="border: none; width: 100%;" />
+            </a>
+          </noscript>
+          <object class="tableauViz" style="display:none;">
+            <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
+            <param name="embed_code_version" value="3" />
+            <param name="site_root" value="" />
+            <param name="name" value="SkiResortDashboard_16301888847180&#47;SkiResortDashboard" />
+            <param name="tabs" value="no" />
+            <param name="toolbar" value="yes" />
+            <param name="static_image" value="https://public.tableau.com/static/images/Sk/SkiResortDashboard_16301888847180/SkiResortDashboard/1_rss.png" />
+            <param name="animate_transition" value="yes" />
+            <param name="display_static_image" value="yes" />
+            <param name="display_spinner" value="yes" />
+            <param name="display_overlay" value="yes" />
+            <param name="display_count" value="yes" />
+            <param name="language" value="en-US" />
+          </object>
+        </div>
+        <script type="text/javascript">
+          var divElement = document.getElementById('vizSkiResort');
+          var vizElement = divElement.getElementsByTagName('object')[0];
+          if (divElement.offsetWidth > 800) {
+            vizElement.style.width = '100%';
+            vizElement.style.height = '720px';
+          } else if (divElement.offsetWidth > 500) {
+            vizElement.style.width = '100%';
+            vizElement.style.height = '650px';
+          } else {
+            vizElement.style.width = '100%';
+            vizElement.style.height = '750px';
+          }
+          var scriptElement = document.createElement('script');
+          scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+          vizElement.parentNode.insertBefore(scriptElement, vizElement);
+        </script>
+      </div>
+    </div>
+
+    <!-- Footer Div -->
+    <div class="scratch-footer">
+      <p>
+        <a href="#top">&uarr; Back to Top</a> |
+        <a href="index.html">Back to Main Site &amp; R&eacute;sum&eacute;</a> |
+        <a href="app.html">Play Wasatch Powder Run</a>
+      </p>
+      <p style="margin-top: 8px;">Coded from scratch by Andrew Morgan</p>
+    </div>
+
+  </div>
+</body>
+</html>

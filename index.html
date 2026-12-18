@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andrew Morgan | Hey, I'm Andrew</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1f2421;
+      --muted: #525b56;
+      --pine: #2d5a43;
+      --rust: #c85a32;
+      --cream: #faf7f2;
+      --sand: #f1ebe1;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background-color: var(--cream);
+    }
+    h1, h2, h3, h4, .navbar-brand {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .navbar {
+      background-color: var(--cream);
+      border-bottom: 1px solid #e4dccf;
+    }
+    .navbar-brand {
+      color: var(--ink);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .nav-link {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-link:hover {
+      color: var(--rust);
+    }
+    .hero-section {
+      padding: 5.5rem 0 4rem;
+    }
+    .status-pill {
+      display: inline-block;
+      background-color: #e6f0ea;
+      color: var(--pine);
+      border: 1px solid #c2dacb;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+    .btn-rust {
+      background-color: var(--rust);
+      color: #ffffff;
+      border: none;
+      font-weight: 700;
+      border-radius: 0.65rem;
+      padding: 0.7rem 1.4rem;
+    }
+    .btn-rust:hover {
+      background-color: #ad4925;
+      color: #ffffff;
+    }
+    .btn-outline-ink {
+      background-color: transparent;
+      color: var(--ink);
+      border: 2px solid #d5cab9;
+      font-weight: 700;
+      border-radius: 0.65rem;
+      padding: 0.65rem 1.4rem;
+    }
+    .btn-outline-ink:hover {
+      background-color: var(--sand);
+      color: var(--ink);
+    }
+    .section-padding {
+      padding: 3.75rem 0;
+    }
+    .bg-sand {
+      background-color: var(--sand);
+    }
+    .card-chill {
+      background-color: #ffffff;
+      border: 1px solid #e4dccf;
+      border-radius: 1rem;
+      padding: 1.65rem;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card-chill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(31, 36, 33, 0.06);
+    }
+    .tag-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--pine);
+      background-color: #e6f0ea;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .skill-badge {
+      display: inline-block;
+      background-color: var(--sand);
+      color: var(--ink);
+      border: 1px solid #dfd5c5;
+      border-radius: 0.55rem;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin: 0.22rem;
+    }
+    .accent-dot {
+      color: var(--rust);
+    }
+    footer {
+      border-top: 1px solid #e4dccf;
+      color: var(--muted);
+      background-color: var(--cream);
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Simple Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#top">andrew morgan<span class="accent-dot">.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#about">About Me</a></li>
+          <li class="nav-item"><a class="nav-link" href="#school">School</a></li>
+          <li class="nav-item"><a class="nav-link" href="#work">Work</a></li>
+          <li class="nav-item"><a class="nav-link" href="#stuff">Stuff I've Built</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Laid-back Hero -->
+  <header class="hero-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-9">
+          <span class="status-pill">Provo, UT &middot; BYU Entrepreneurship</span>
+          <h1 class="display-4 fw-bold mb-3">Hey, I'm Andrew<span class="accent-dot">.</span></h1>
+          <p class="fs-5 mb-4" style="color: var(--muted); max-width: 650px;">
+            I'm a BYU student studying entrepreneurship, knocking doors in the summer, tinkering with spreadsheets and side projects during the semester, and trying to get up the canyon to ski whenever there's fresh snow.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#work" class="btn btn-rust">See My R&eacute;sum&eacute;</a>
+            <a href="#stuff" class="btn btn-outline-ink">Check Out My Projects</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about" class="section-padding bg-sand">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <h2 class="fw-bold mb-3">A little about me</h2>
+          <p class="fs-5 mb-3" style="color: var(--muted);">
+            I like building things, figuring out how stuff works, and talking to people. Most of my time is split between BYU business classes, managing a door-to-door sales crew, and working on random startup ideas.
+          </p>
+          <p class="mb-0" style="color: var(--muted);">
+            When I'm not in class or working, you'll probably find me skiing in the Wasatch, playing golf, wrenching on my old Ford Ranger, or spinning vinyl records at home. Looking for cool internships in <strong>finance</strong> or <strong>early-stage startups</strong> next.
+          </p>
+        </div>
+        <div class="col-lg-5">
+          <div class="card-chill">
+            <h5 class="fw-bold mb-3">The Quick Rundown</h5>
+            <ul class="list-unstyled mb-0" style="color: var(--muted);">
+              <li class="mb-2"><strong style="color: var(--ink);">Based in:</strong> Provo, Utah</li>
+              <li class="mb-2"><strong style="color: var(--ink);">School:</strong> Brigham Young University</li>
+              <li class="mb-2"><strong style="color: var(--ink);">Studying:</strong> Entrepreneurship &amp; Business</li>
+              <li class="mb-0"><strong style="color: var(--ink);">Hobbies:</strong> Skiing, golf, wrenching on cars, lifting</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="school" class="section-padding">
+    <div class="container">
+      <h2 class="fw-bold mb-4">Education</h2>
+      <div class="card-chill">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-2 mb-3">
+          <div>
+            <h4 class="fw-bold mb-1">Brigham Young University</h4>
+            <p class="fw-semibold mb-0" style="color: var(--pine);">B.S. &mdash; Emphasis in Entrepreneurship</p>
+          </div>
+          <span class="tag-pill">Provo, UT &middot; Undergrad</span>
+        </div>
+        <p class="mb-2" style="color: var(--muted);">
+          <strong style="color: var(--ink);">Classes I've actually enjoyed:</strong> Information Systems (IS 201), Entrepreneurship, Business Communication (MCom), Statistics (Stat 121), and Ancient Art History (ARTHC 201).
+        </p>
+        <ul class="mb-0" style="color: var(--muted);">
+          <li>Learned how to validate startup ideas with real customers instead of just guessing.</li>
+          <li>Built automated Excel VBA macros, SQL queries, Tableau dashboards, and this website.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work Experience -->
+  <section id="work" class="section-padding bg-sand">
+    <div class="container">
+      <h2 class="fw-bold mb-4">Work Experience</h2>
+      <div class="d-flex flex-column gap-4">
+
+        <div class="card-chill">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-2 mb-3">
+            <div>
+              <h4 class="fw-bold mb-1">Sales Rep &amp; Team Manager</h4>
+              <p class="fw-semibold mb-0" style="color: var(--rust);">AT&amp;T Fiber &amp; DIRECTV Stream (Authorized Dealer) &mdash; Bay Area &amp; Utah</p>
+            </div>
+            <span class="tag-pill">2026 &ndash; Present</span>
+          </div>
+          <ul class="mb-0" style="color: var(--muted);">
+            <li class="mb-2">Doubled my personal sales numbers during the summer 2026 Bay Area blitz.</li>
+            <li class="mb-2">Helped run daily leads, train new reps, and keep the team dialed in across California and Utah.</li>
+            <li>Coached reps on door approaches and real-world objection handling so everyone closed more deals.</li>
+          </ul>
+        </div>
+
+        <div class="card-chill">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-2 mb-3">
+            <div>
+              <h4 class="fw-bold mb-1">Production Management Lead</h4>
+              <p class="fw-semibold mb-0" style="color: var(--rust);">Wire Harness Manufacturing Warehouse</p>
+            </div>
+            <span class="tag-pill">Operations</span>
+          </div>
+          <ul class="mb-0" style="color: var(--muted);">
+            <li class="mb-2">Reorganized the shop floor layout so parts moved faster and people weren't tripping over bottlenecks.</li>
+            <li class="mb-2">Set up simple quality checks to catch mistakes before wire harnesses ever went out the door.</li>
+            <li>Kept daily build schedules on track when big orders piled up.</li>
+          </ul>
+        </div>
+
+        <div class="card-chill">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-2 mb-3">
+            <div>
+              <h4 class="fw-bold mb-1">Holiday Lighting Installer</h4>
+              <p class="fw-semibold mb-0" style="color: var(--rust);">Christmas Lights for a Cure</p>
+            </div>
+            <span class="tag-pill">Seasonal</span>
+          </div>
+          <ul class="mb-0" style="color: var(--muted);">
+            <li class="mb-2">Handled big commercial and residential light installs&mdash;lots of drilling, rigging, and freezing fingers.</li>
+            <li>Operated scissor lifts and worked with crews to get massive displays up before the holidays.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="stuff" class="section-padding">
+    <div class="container">
+      <h2 class="fw-bold mb-4">Stuff I've Built</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card-chill h-100">
+            <h5 class="fw-bold mb-2">LinkedIn Job Data Workbook</h5>
+            <p class="small fw-semibold mb-2" style="color: var(--pine);">Tableau</p>
+            <p class="mb-0" style="color: var(--muted);">
+              Put together an 8-chart Tableau project breaking down salaries, benefits, and remote-work trends across LinkedIn job postings.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-chill h-100">
+            <h5 class="fw-bold mb-2">Weekly Revenue Macro</h5>
+            <p class="small fw-semibold mb-2" style="color: var(--pine);">Excel VBA</p>
+            <p class="mb-0" style="color: var(--muted);">
+              Wrote a VBA script that pulls weekly revenue numbers across a bunch of tabs, totals them up, and formats everything in one click.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-chill h-100">
+            <h5 class="fw-bold mb-2">Magnetic Swappable-Logo Hat</h5>
+            <p class="small fw-semibold mb-2" style="color: var(--pine);">Product Prototype</p>
+            <p class="mb-0" style="color: var(--muted);">
+              Designing a baseball cap with hidden magnets so you can swap logos in seconds, complete with spec diagrams for manufacturers.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills & Honors -->
+  <section id="skills" class="section-padding bg-sand">
+    <div class="container">
+      <h2 class="fw-bold mb-4">Skills &amp; Highlights</h2>
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="card-chill h-100">
+            <h5 class="fw-bold mb-3">Tools &amp; Skills</h5>
+            <div>
+              <span class="skill-badge">Excel &amp; VBA</span>
+              <span class="skill-badge">Tableau</span>
+              <span class="skill-badge">SQL</span>
+              <span class="skill-badge">HTML &amp; CSS</span>
+              <span class="skill-badge">Bootstrap</span>
+              <span class="skill-badge">Door-to-Door Sales</span>
+              <span class="skill-badge">Team Training</span>
+              <span class="skill-badge">Product Prototyping</span>
+              <span class="skill-badge">DIY Auto Repair</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="card-chill h-100">
+            <h5 class="fw-bold mb-3">A Few Wins</h5>
+            <ul class="mb-0" style="color: var(--muted);">
+              <li class="mb-2"><strong style="color: var(--ink);">2&times; Sales Jump:</strong> Doubled my production out in the Bay Area during summer 2026.</li>
+              <li class="mb-2"><strong style="color: var(--ink);">Team Trainer:</strong> Trusted to train and lead new reps in the field.</li>
+              <li><strong style="color: var(--ink);">Always Building:</strong> From Excel macros to physical hat prototypes to fixing my own trucks.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-4">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+      <p class="mb-0 small">Andrew Morgan &middot; Provo, UT</p>
+      <a href="#top" class="text-decoration-none small fw-bold" style="color: var(--rust);">Back to the top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
